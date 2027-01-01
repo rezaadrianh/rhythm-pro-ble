@@ -1,0 +1,13 @@
+{
+  "domain": "rhythm_pro_ble",
+  "name": "Rhythm Pro BLE",
+  "codeowners": ["@rezaadrianh"],
+  "config_flow": true,
+  "connectivity": ["bluetooth"],
+  "dependencies": ["bluetooth"],
+  "documentation": "https://github.com/rezaadrianh/rhythm-pro-ble#readme",
+  "integration_type": "device",
+  "iot_class": "assumed_state",
+  "issue_tracker": "https://github.com/rezaadrianh/rhythm-pro-ble/issues",
+  "version": "0.2.1"
+}

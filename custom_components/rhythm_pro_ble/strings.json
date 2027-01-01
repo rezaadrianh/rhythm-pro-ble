@@ -1,0 +1,18 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Rhythm Pro BLE",
+        "data": {
+          "address": "Bluetooth address"
+        }
+      }
+    },
+    "error": {
+      "invalid_address": "Enter a Bluetooth address in the format 00:00:00:00:00:00."
+    },
+    "abort": {
+      "already_configured": "This Rhythm Pro controller is already configured."
+    }
+  }
+}
