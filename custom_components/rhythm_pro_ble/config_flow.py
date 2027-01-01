@@ -41,9 +41,7 @@ class RhythmProConfigFlow(ConfigFlow, domain=DOMAIN):
                 devices[address] = name
 
         if not devices:
-            return self.async_show_menu(
-                step_id="scan_empty", menu_options=["scan", "manual"]
-            )
+            return await self.async_step_scan_empty()
 
         errors = {}
         if user_input is not None:
@@ -64,6 +62,13 @@ class RhythmProConfigFlow(ConfigFlow, domain=DOMAIN):
                 )
             }),
             errors=errors,
+        )
+
+    async def async_step_scan_empty(
+        self, user_input: dict[str, str] | None = None
+    ) -> ConfigFlowResult:
+        return self.async_show_menu(
+            step_id="scan_empty", menu_options=["scan", "manual"]
         )
 
     async def async_step_manual(

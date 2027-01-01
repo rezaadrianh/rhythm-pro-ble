@@ -4,13 +4,26 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import AsyncMock, patch
 
-from homeassistant.data_entry_flow import FlowResultType
+from homeassistant.core import HomeAssistant
+from homeassistant.data_entry_flow import FlowManager, FlowResultType
 
 from custom_components.rhythm_pro_ble import config_flow
 
 NEW = "AA:BB:CC:DD:EE:01"
 CONFIGURED = "AA:BB:CC:DD:EE:02"
 OTHER = "AA:BB:CC:DD:EE:03"
+
+
+class DiscoveryFlowManager(FlowManager):
+    """Run the same step dispatch and validation as the live setup dialog."""
+
+    async def async_create_flow(self, handler_key, *, context=None, data=None):
+        flow = config_flow.RhythmProConfigFlow()
+        flow.init_step = context["source"]
+        return flow
+
+    async def async_finish_flow(self, flow, result):
+        return result
 
 
 class TestConfigFlow(unittest.IsolatedAsyncioTestCase):
@@ -57,12 +70,27 @@ class TestConfigFlow(unittest.IsolatedAsyncioTestCase):
 
     async def test_empty_scan_can_retry_or_use_manual(self):
         self.app_scan.return_value = self.app_scan.return_value[2:]
-        result = await self.flow.async_step_scan()
-        self.assertEqual(result["type"], FlowResultType.MENU)
-        self.assertEqual(result["step_id"], "scan_empty")
-        self.assertEqual(result["menu_options"], ["scan", "manual"])
-        self.app_scan.return_value.append(SimpleNamespace(address=NEW, name="TAPE LIGHTS"))
-        self.assertEqual((await self.flow.async_step_scan())["type"], FlowResultType.FORM)
+        manager = DiscoveryFlowManager(HomeAssistant("."))
+        with patch.object(
+            config_flow.RhythmProConfigFlow, "_async_current_ids", return_value={CONFIGURED}
+        ):
+            menu = await manager.async_init(config_flow.DOMAIN, context={"source": "user"})
+            flow_id = menu["flow_id"]
+            result = await manager.async_configure(flow_id, {"next_step_id": "scan"})
+            self.assertEqual(result["step_id"], "scan_empty")
+            self.assertEqual(result["menu_options"], ["scan", "manual"])
+            retry = await manager.async_configure(flow_id, {"next_step_id": "scan"})
+            self.assertEqual(retry["step_id"], "scan_empty")
+            manual = await manager.async_configure(flow_id, {"next_step_id": "manual"})
+            self.assertEqual(manual["step_id"], "manual")
+            manager.async_abort(flow_id)
+
+            self.app_scan.return_value.append(SimpleNamespace(address=NEW, name="TAPE LIGHTS"))
+            menu = await manager.async_init(config_flow.DOMAIN, context={"source": "user"})
+            discovered = await manager.async_configure(menu["flow_id"], {"next_step_id": "scan"})
+            self.assertEqual(discovered["type"], FlowResultType.FORM)
+            self.assertEqual(discovered["step_id"], "scan")
+            manager.async_abort(menu["flow_id"])
 
     async def test_scan_submission_checks_availability_again(self):
         result = await self.flow.async_step_scan({"address": OTHER})
