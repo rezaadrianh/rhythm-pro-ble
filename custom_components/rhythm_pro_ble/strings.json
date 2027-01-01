@@ -3,13 +3,35 @@
     "step": {
       "user": {
         "title": "Rhythm Pro BLE",
+        "menu_options": {
+          "scan": "Scan for Rhythm Pro devices",
+          "manual": "Enter Bluetooth address"
+        }
+      },
+      "scan": {
+        "title": "Select a Rhythm Pro device",
+        "data": {
+          "address": "Discovered device"
+        }
+      },
+      "scan_empty": {
+        "title": "No new Rhythm Pro devices found",
+        "description": "Make sure the controller has power and is within reach of a connectable Bluetooth adapter or proxy. Disconnect the phone app if it is connected. Devices already added to Rhythm Pro BLE are hidden.",
+        "menu_options": {
+          "scan": "Scan again",
+          "manual": "Enter Bluetooth address"
+        }
+      },
+      "manual": {
+        "title": "Enter the Bluetooth address",
         "data": {
           "address": "Bluetooth address"
         }
       }
     },
     "error": {
-      "invalid_address": "Enter a Bluetooth address in the format 00:00:00:00:00:00."
+      "invalid_address": "Enter a Bluetooth address in the format AA:BB:CC:DD:EE:FF.",
+      "device_unavailable": "This device is no longer available. Choose a device from the updated list."
     },
     "abort": {
       "already_configured": "This Rhythm Pro controller is already configured."

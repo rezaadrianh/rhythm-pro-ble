@@ -52,7 +52,6 @@ async def async_setup_entry(
 class RhythmProLight(LightEntity, RestoreEntity):
     """Represent the last successful BLE write as an assumed light state."""
 
-    _attr_assumed_state = True
     _attr_color_mode = ColorMode.RGB
     _attr_brightness = 255
     _attr_rgb_color = (255, 255, 255)

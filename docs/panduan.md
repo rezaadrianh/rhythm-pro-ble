@@ -7,7 +7,7 @@ Siapkan Home Assistant 2026.12.3 atau lebih baru, serta adaptor atau proxy Bluet
 1. Buka **Settings → Marketplace → Add from link**. Masukkan `rezaadrianh/rhythm-pro-ble` dan pilih **Integration**. Hubungkan akun GitHub di Home Assistant apabila diminta.
 2. Buka **Rhythm Pro BLE**, instal, lalu restart Home Assistant.
 3. Pilih **Settings → Devices & services → Add integration → Rhythm Pro BLE**.
-4. Masukkan alamat MAC Bluetooth controllermu dalam format `AA:BB:CC:DD:EE:FF`. Gunakan pemindai BLE untuk menemukannya.
+4. Pilih **Pindai perangkat Rhythm Pro** dan pilih lampu dari daftar. Home Assistant menampilkan controller yang terdeteksi oleh adaptor atau proxy Bluetooth yang bisa terhubung. Jika lampu belum muncul, pastikan controller mendapat daya dan putuskan koneksi aplikasi ponsel, lalu pindai ulang. Kamu juga bisa pilih **Masukkan alamat Bluetooth** dan ketik alamat dalam format `AA:BB:CC:DD:EE:FF`.
 
 Jika masih memakai HACS, tambahkan repositori yang sama melalui **Custom repositories**, pilih **Integration**, instal, lalu restart Home Assistant. Jika Rhythm Pro BLE sudah pernah dikonfigurasi, gunakan entri dan entitas yang sudah ada.
 

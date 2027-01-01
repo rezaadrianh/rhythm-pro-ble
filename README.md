@@ -11,7 +11,7 @@ Requires Home Assistant **2026.12.3** or later and a connectable Bluetooth adapt
 1. In **Settings → Marketplace → Add from link**, enter `rezaadrianh/rhythm-pro-ble` and choose **Integration**. Sign in to GitHub within Home Assistant if prompted.
 2. Open **Rhythm Pro BLE**, install it, then restart Home Assistant.
 3. Go to **Settings → Devices & services → Add integration** and select **Rhythm Pro BLE**.
-4. Enter your controller's Bluetooth address in the form `AA:BB:CC:DD:EE:FF`. You can find the address by scanning for your strip with a BLE scanner.
+4. Select **Scan for Rhythm Pro devices** and choose your strip from the list. Home Assistant shows available controllers seen by a connectable Bluetooth adapter or proxy. If your strip does not appear, check that it is powered and disconnect the phone app, then scan again. You can also select **Enter Bluetooth address** and enter an address like `AA:BB:CC:DD:EE:FF`.
 
 In HACS, use **Custom repositories** to add the same repository as an **Integration**, then download and restart. For manual installation, copy the `custom_components/rhythm_pro_ble/` directory into `custom_components/` in your Home Assistant configuration and restart. If the integration was previously configured, keep the existing entry.
 

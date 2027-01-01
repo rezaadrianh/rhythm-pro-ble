@@ -1,0 +1,40 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Rhythm Pro BLE",
+        "menu_options": {
+          "scan": "Pindai perangkat Rhythm Pro",
+          "manual": "Masukkan alamat Bluetooth"
+        }
+      },
+      "scan": {
+        "title": "Pilih perangkat Rhythm Pro",
+        "data": {
+          "address": "Perangkat yang terdeteksi"
+        }
+      },
+      "scan_empty": {
+        "title": "Tidak ada perangkat Rhythm Pro baru",
+        "description": "Pastikan controller mendapat daya dan berada dalam jangkauan adaptor atau proxy Bluetooth yang bisa terhubung. Putuskan koneksi aplikasi ponsel jika masih terhubung. Perangkat yang sudah ditambahkan ke Rhythm Pro BLE disembunyikan.",
+        "menu_options": {
+          "scan": "Pindai ulang",
+          "manual": "Masukkan alamat Bluetooth"
+        }
+      },
+      "manual": {
+        "title": "Masukkan alamat Bluetooth",
+        "data": {
+          "address": "Alamat Bluetooth"
+        }
+      }
+    },
+    "error": {
+      "invalid_address": "Gunakan alamat Bluetooth dalam format AA:BB:CC:DD:EE:FF.",
+      "device_unavailable": "Perangkat ini sudah tidak tersedia. Pilih perangkat dari daftar terbaru."
+    },
+    "abort": {
+      "already_configured": "Controller Rhythm Pro ini sudah dikonfigurasi."
+    }
+  }
+}
