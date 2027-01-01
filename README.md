@@ -36,6 +36,8 @@ target:
 
 Brightness scales the selected RGB values using the same curve as the controller's static color mode. A setting of zero turns the light off.
 
+The first command after a pause may take a few seconds to connect. The integration reuses the BLE connection for 30 seconds after each command. While connecting, it combines slider changes into the latest requested color and brightness. If you want to switch to the phone app, stop sending commands from Home Assistant and wait 30 seconds.
+
 ## Troubleshooting
 
 - Check that the strip is powered, the BLE address matches, and Home Assistant has a connectable Bluetooth adapter or proxy within range.

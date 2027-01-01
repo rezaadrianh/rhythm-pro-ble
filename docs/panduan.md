@@ -25,3 +25,7 @@ data:
 ```
 
 Untuk mematikan, gunakan `light.turn_off` dengan target yang sama. Sesuaikan `entity_id` jika Home Assistant memberi nama entitas yang berbeda. Status Home Assistant menunjukkan pengaturan terakhir yang berhasil dikirim.
+
+## Respons slider
+
+Perintah pertama setelah jeda bisa memerlukan beberapa detik untuk menyambung ke lampu. Selama menunggu koneksi, integrasi menggabungkan perubahan slider dan mengirim warna serta kecerahan terakhir yang kamu pilih. Koneksi Bluetooth tetap aktif selama 30 detik setelah perintah terakhir. Kalau ingin beralih ke aplikasi ponsel, tunggu 30 detik tanpa mengirim perintah dari Home Assistant.
