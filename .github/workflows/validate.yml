@@ -37,7 +37,9 @@ jobs:
 
           root = distribution("homeassistant").locate_file("homeassistant/components")
           requirements = set()
-          pending = ["bluetooth", "light"]
+          # USB consumers import Supervisor APIs even outside HAOS.
+          pending = ["bluetooth", "light", "usb", "hassio", "backup", "frontend",
+                     "image_upload", "network", "zeroconf"]
           seen = set()
           while pending:
               component = pending.pop()
